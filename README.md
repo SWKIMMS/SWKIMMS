@@ -4,21 +4,23 @@
 
 <p align="center">
   <a href="https://github.com/SWKIMMS"><img src="https://img.shields.io/badge/GitHub-SWKIMMS-181717?style=for-the-badge&logo=github" alt="GitHub profile badge" /></a>
-  <img src="https://img.shields.io/badge/Focus-HRI%20%2F%20HCI-2563EB?style=for-the-badge" alt="HRI and HCI focus badge" />
-  <img src="https://img.shields.io/badge/Mode-Human--Centered-22C55E?style=for-the-badge" alt="Human-centered mode badge" />
-  <img src="https://img.shields.io/badge/Build-Web%20%2F%20App%20Dev-F59E0B?style=for-the-badge" alt="Web and app development badge" />
+  <img src="https://img.shields.io/badge/Focus-HRI%20%2B%20Haptics-2563EB?style=for-the-badge" alt="HRI and Haptics focus badge" />
+  <img src="https://img.shields.io/badge/Role-Undergraduate%20Student-22C55E?style=for-the-badge" alt="Undergraduate student badge" />
+  <img src="https://img.shields.io/badge/Build-Web%20%2F%20App%20Prototypes-F59E0B?style=for-the-badge" alt="Web and app prototypes badge" />
 </p>
 
 ## About
 
-I am interested in how people understand, trust, and interact with intelligent
-or interactive systems. My main focus is HRI and HCI, with web and app
-development as a way to turn ideas into usable prototypes.
+I am an undergraduate student focusing on Human-Robot Interaction and Haptics.
+I am interested in how people perceive, trust, and physically experience
+intelligent systems through feedback, touch, and interaction. Web and app
+development is my prototyping layer for making research ideas tangible.
 
 ```txt
-focus      HRI / HCI / web and app development
-style      human-centered, structured, quietly polished
-building   interaction ideas first, usable prototypes next
+role       undergraduate student
+focus      HRI / haptics / interaction prototyping
+interest   trust, feedback, touch, embodied interaction
+building   research notes, small prototypes, and evaluation ideas
 ```
 
 ## Stack
@@ -48,8 +50,9 @@ building   interaction ideas first, usable prototypes next
 ## Current Track
 
 - Studying HRI: feedback, trust, collaboration, and human-robot interaction patterns.
-- Studying HCI: interaction design, usability, accessibility, and user-centered evaluation.
+- Studying haptics: tactile feedback, vibrotactile interaction, embodied perception, and user experience.
 - Building web/app prototypes to make interaction ideas concrete and testable.
+- Turning paper notes into prototype questions and evaluation ideas.
 
 ## Achievement Track
 
@@ -61,7 +64,7 @@ building   interaction ideas first, usable prototypes next
 
 ## Operating Notes
 
-- Start from people, not features.
-- Prototype the interaction before polishing the surface.
-- Keep interfaces quiet, readable, and easy to revisit.
-- Document behavior, assumptions, and tradeoffs.
+- Start from human perception.
+- Prototype feedback loops early.
+- Make interaction states visible and touch or feedback states understandable.
+- Document behavior, assumptions, and evaluation plans.
