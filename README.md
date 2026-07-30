@@ -20,8 +20,15 @@ development is my prototyping layer for making research ideas tangible.
 role       undergraduate student
 focus      HRI / haptics / interaction prototyping
 interest   trust, feedback, touch, embodied interaction
-building   research notes, small prototypes, and evaluation ideas
+building   paper notes, haptic prototypes, and evaluation ideas
 ```
+
+## Research System
+
+| Repository | Purpose |
+| --- | --- |
+| [hri-haptics-paper-notes](https://github.com/SWKIMMS/hri-haptics-paper-notes) | Public reading system for HRI and Haptics papers, topic maps, and prototype questions. |
+| [hri-haptics-prototype-lab](https://github.com/SWKIMMS/hri-haptics-prototype-lab) | Small web prototypes for testing haptic cue patterns, feedback timing, and interaction states. |
 
 ## Stack
 
@@ -38,20 +45,20 @@ building   research notes, small prototypes, and evaluation ideas
   <img src="https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white" alt="Figma" />
 </p>
 
-## Featured Builds
+## Web / App Practice
 
 | Project | What it shows |
 | --- | --- |
-| [erica-esports-arena](https://github.com/SWKIMMS/erica-esports-arena) | Next.js event portal with tournament pages, admin flows, and a strong visual system. |
-| [saju-mystic-mvp](https://github.com/SWKIMMS/saju-mystic-mvp) | Interactive Korean saju MVP with typed calculation flows, Prisma storage, tests, and a polished UI. |
-| [lotto-stat-site](https://github.com/SWKIMMS/lotto-stat-site) | Static statistics dashboard with automated lottery draw data updates. |
+| [erica-esports-arena](https://github.com/SWKIMMS/erica-esports-arena) | Next.js event portal practice with pages, admin flows, and visual structure. |
+| [saju-mystic-mvp](https://github.com/SWKIMMS/saju-mystic-mvp) | Interactive MVP practice with typed calculation flows, Prisma storage, tests, and UI polish. |
+| [lotto-stat-site](https://github.com/SWKIMMS/lotto-stat-site) | Static statistics dashboard practice with automated data updates. |
 | [next-netlify-platform-starter](https://github.com/SWKIMMS/next-netlify-platform-starter) | Next.js and Netlify starter exploring deployable web app foundations. |
 
 ## Current Track
 
 - Studying HRI: feedback, trust, collaboration, and human-robot interaction patterns.
 - Studying haptics: tactile feedback, vibrotactile interaction, embodied perception, and user experience.
-- Building web/app prototypes to make interaction ideas concrete and testable.
+- Maintaining a public paper-note system and a haptic prototype lab.
 - Turning paper notes into prototype questions and evaluation ideas.
 
 ## Achievement Track
