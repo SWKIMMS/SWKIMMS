@@ -1,0 +1,12 @@
+{
+  "total": 0,
+  "counts": {
+    "tap": 0,
+    "double": 0,
+    "heartbeat": 0,
+    "buzz": 0,
+    "ramp": 0
+  },
+  "last": null,
+  "updated": null
+}

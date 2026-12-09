@@ -1,0 +1,54 @@
+name: pulse
+
+# A visitor presses a key on the profile -> a "pulse: <pattern>" issue is opened ->
+# this recounts every pulse issue, redraws FIG.01 / FIG.02 / keys, commits, then
+# answers and closes the open pulse issues.
+
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# One run at a time. GitHub keeps only the newest pending run, which is fine:
+# every run recounts all pulse issues from scratch.
+concurrency:
+  group: pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'pulse:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CLOSE_LIST: ${{ runner.temp }}/close.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install font subsetter
+        run: pip install fonttools==4.62.1
+
+      - name: Recount pulses and redraw
+        run: python scripts/pulse.py sync
+
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain data assets)" ]; then echo "nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data assets
+          msg=$(python3 -c 'import json; s=json.load(open("data/pulses.json")); print("pulse: %s (total %d)" % (s["last"], s["total"]))')
+          git commit -m "$msg"
+          for i in 1 2 3; do git push && break; git pull --rebase; done
+
+      - name: Answer and close pulse issues
+        run: python scripts/pulse.py close
