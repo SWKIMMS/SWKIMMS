@@ -108,27 +108,25 @@ def cross(x: float, y: float, c: str, r: float = 6) -> str:
     return f'<path d="M{x - r:g} {y:g}H{x + r:g}M{x:g} {y - r:g}V{y + r:g}" stroke="{c}" stroke-width="1"/>'
 
 
-def frame(t: dict, h: float, left: str = "", right: str = "", strip: bool = True,
-          ruler: bool = False, w: float = W, crosses: str = "tlbr") -> str:
-    """Plate background, hairline frame, corner crosses and an optional label strip at y=64."""
+def frame(t: dict, h: float, left: str = "", right: str = "", strip: bool = True, w: float = W) -> str:
+    """Plate background with a hairline frame and an optional label strip at y=64 (same frame as the live hero)."""
     out = [f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>',
            f'<rect x="20.5" y="20.5" width="{w - 41}" height="{h - 41}" fill="none" stroke="{t["line"]}"/>']
-    if ruler:
-        ticks = "".join(f"M{x} 20v{6 if x % 200 == 0 else 3}" for x in range(40, int(w) - 20, 20))
-        out.append(f'<path d="{ticks}" stroke="{t["soft"]}"/>')
-    for cx, cy in ((20.5, 20.5), (w - 20.5, 20.5), (20.5, h - 20.5), (w - 20.5, h - 20.5)):
-        out.append(cross(cx, cy, t["muted"]))
     if strip:
         out.append(f'<g class="meta"><path d="M20 64.5H{w - 20}" stroke="{t["line"]}"/>'
-                   f'{cross(20.5, 64.5, t["muted"])}{cross(w - 20.5, 64.5, t["muted"])}'
                    f'<text x="44" y="48" class="m s" fill="{t["muted"]}">{left}</text>'
                    f'<text x="{w - 44}" y="48" class="m s" fill="{t["muted"]}" text-anchor="end">{right}</text></g>')
     return "".join(out)
 
 
+def add_fonts(svg_text: str) -> str:
+    """Fill the /*FONTS*/ placeholder of an SVG written elsewhere (the node key builder)."""
+    return svg_text.replace("/*FONTS*/", _font_css(svg_text), 1)
+
+
 def sep(t: dict) -> str:
     """Dim separator for label strings."""
-    return f'<tspan fill="{t["soft"]}">/</tspan>'
+    return f'<tspan fill="{t["soft"]}">·</tspan>'
 
 
 def write(name: str, content: str) -> None:

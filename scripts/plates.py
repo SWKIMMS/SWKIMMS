@@ -59,11 +59,11 @@ def mini_field(t: dict, x0: float, y0: float, seed: int, n: int = 3, cell: float
 def work_head(theme: str) -> str:
     t = THEMES[theme]
     h = 150
-    body = (f"{frame(t, h, f'TAB.01 ─ SELECTED WORK', f'{len(WORK):02d} ENTRIES {sep(t)} ↗ = LINK')}"
+    body = (f"{frame(t, h, f'WORK', f'{len(WORK):02d} ENTRIES {sep(t)} ↗ = LINK')}"
             f'<text x="52" y="126" class="d title" font-size="58" fill="{t["ink"]}">SELECTED WORK<tspan fill="{t["accent_ink"]}">.</tspan></text>'
             f'<g class="meta"><text x="760" y="120" class="m s" fill="{t["soft"]}">TYPE</text>'
             f'<text x="1156" y="120" class="m s" fill="{t["soft"]}" text-anchor="end">WHERE</text></g>')
-    return svg(h, body, "TAB.01 Selected work", ".title{} @media (max-width:640px){.meta{display:none}.title{transform:translate(-26px,-80px) scale(1.5)}}")
+    return svg(h, body, "Selected work", ".title{} @media (max-width:640px){.meta{display:none}.title{transform:translate(-26px,-80px) scale(1.5)}}")
 
 
 def work_row(theme: str, k: int) -> str:
@@ -118,7 +118,7 @@ def achievements(theme: str) -> str:
             f'<g class="ea{k}"><circle cx="{x + 4:.1f}" cy="{h - 62:.1f}" r="4" fill="{t["accent_ink"]}"/>'
             f'<text x="{x + 16:.1f}" y="{h - 58:.1f}" class="m s" fill="{t["ink"]}">EARNED</text></g>'
             f'<g class="meta">{glyph}</g>')
-    body = (f"{frame(t, h, f'TAB.02 ─ ACHIEVEMENTS', f'{len(ACHIEVEMENTS)} EARNED {sep(t)} GITHUB ↗')}"
+    body = (f"{frame(t, h, f'ACHIEVEMENTS', f'{len(ACHIEVEMENTS)} EARNED {sep(t)} GITHUB ↗')}"
             + "".join(cells))
     xs = [52 + cw * k for k in range(3)]
     css = ("@media (max-width:640px){.meta{display:none}"
@@ -126,7 +126,7 @@ def achievements(theme: str) -> str:
                      f".ea{k}{{transform:translate({-x:.0f}px,{196 - 2 * (h - 58):.0f}px) scale(2)}}"
                      for k, x in enumerate(xs))
            + "}")
-    return svg(h, body, "TAB.02 Achievements: Quickdraw, YOLO, Pull Shark", css)
+    return svg(h, body, "Achievements: Quickdraw, YOLO, Pull Shark", css)
 
 
 def footer(theme: str) -> str:
@@ -135,8 +135,8 @@ def footer(theme: str) -> str:
     body = (f"{frame(t, h, strip=False)}"
             f'<text x="52" y="66" class="d eof" font-size="30" fill="{t["ink"]}">END OF FILE<tspan fill="{t["accent_ink"]}">.</tspan></text>'
             f'<text x="1156" y="62" class="m s meta" fill="{t["muted"]}" text-anchor="end">'
-            f'THANKS FOR THE TOUCH {sep(t)} SWKIMMS {sep(t)} 2026</text>')
-    return svg(h, body, "End of file. Thanks for the touch.",
+            f'THANKS FOR VISITING {sep(t)} SWKIMMS {sep(t)} 2026</text>')
+    return svg(h, body, "End of file. Thanks for visiting.",
                "@media (max-width:640px){.meta{display:none}.eof{transform:translate(-52px,-58px) scale(2)}}")
 
 

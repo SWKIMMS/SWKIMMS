@@ -1,0 +1,9 @@
+{
+  // Live hero for the SWKIMMS GitHub profile. Deploy: npx wrangler deploy (from this folder)
+  "name": "swkimms-lab",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "LAB", "class_name": "Lab" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lab"] }]
+}

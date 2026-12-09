@@ -1,17 +1,23 @@
-"""Regenerate every asset and the README from data/pulses.json."""
-import hero
-import keys
-import panel
+"""Regenerate the static assets and the README. (The hero is live, served by worker/.)
+
+    python3 scripts/build_all.py        # needs node (keys) and fontTools (font subsets)
+"""
+import subprocess
+
 import plates
 import readme
-from patterns import load_state
+from common import ASSETS, ROOT, add_fonts
+
+
+def keys() -> None:
+    subprocess.run(["node", str(ROOT / "worker" / "build-keys.mjs")], check=True)
+    for path in sorted(ASSETS.glob("key-*.svg")):
+        path.write_text(add_fonts(path.read_text()))
+        print(f"  {path.relative_to(ROOT)}  {path.stat().st_size / 1024:.0f} KB")
 
 
 def main() -> None:
-    state = load_state()
-    hero.main(state)
-    panel.main(state)
-    keys.main(state)
+    keys()
     plates.main()
     readme.main()
 
