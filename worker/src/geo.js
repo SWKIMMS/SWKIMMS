@@ -6,18 +6,26 @@ export const ISO_Y = 0.5;
 
 export const THEMES = {
   dark: {
-    bg: '#0f1114', grid: '#1a1f25', line: '#2a3038', ink: '#edf1f4', muted: '#98a3ad', soft: '#5f6b76',
+    bg: '#0b0e12', grid: '#151a20', line: '#232a32', ink: '#edf1f4', muted: '#98a3ad', soft: '#5f6b76',
     accent: '#7df9b8', accentInk: '#7df9b8', warn: '#ffb86b',
-    shadeLo: '#161b20', shadeHi: '#c3ccd5',       // grey ramp for metal / columns
-    mintLo: '#1f5a43', mintHi: '#b9ffdc',          // mint ramp for the touched object / pads
-    plate: '#14181c',
+    shadeLo: '#161b20', shadeHi: '#c3ccd5', mintLo: '#1f5a43', mintHi: '#b9ffdc', plate: '#14181c',
+    pinTop: '#232b34', pinDent: '#1a2747', pinEdge: '#303a46',
+    pinRamp: [[0, '#232b34'], [0.16, '#1a4a3b'], [0.42, '#22966a'], [0.72, '#7df9b8'], [1.0, '#dcfff0'], [1.3, '#ffffff']],
+    sideY: [[0, '#07090c'], [0.21, '#1a212a'], [0.4, '#153a2e'], [0.62, '#1e8a5d'], [0.85, '#5fe0a2'], [1, '#c8ffe6']],
+    sideX: [[0, '#040608'], [0.21, '#11161d'], [0.4, '#0f2a21'], [0.62, '#166446'], [0.85, '#43b382'], [1, '#9ef0c8']],
+    chassisTop: '#151b21', chassisY: '#0c1014', chassisX: '#080b0e', chassisEdge: '#2b343e',
+    probeLo: '#353e48', probeHi: '#f1f4f7', glow: '#7df9b8', glowOp: 0.75, well: '#0c1014',
   },
   light: {
-    bg: '#f2f4f6', grid: '#e3e7eb', line: '#cdd4da', ink: '#111417', muted: '#56616b', soft: '#8f99a2',
+    bg: '#f3f5f7', grid: '#e4e8ec', line: '#d3d9df', ink: '#111417', muted: '#56616b', soft: '#8f99a2',
     accent: '#7df9b8', accentInk: '#0b8a57', warn: '#c26a00',
-    shadeLo: '#4f5a65', shadeHi: '#eef1f4',
-    mintLo: '#2c9c6a', mintHi: '#c8ffe4',
-    plate: '#e4e8ec',
+    shadeLo: '#4f5a65', shadeHi: '#eef1f4', mintLo: '#2c9c6a', mintHi: '#c8ffe4', plate: '#e4e8ec',
+    pinTop: '#e7ebef', pinDent: '#bcc8e8', pinEdge: '#d5dce2',
+    pinRamp: [[0, '#e7ebef'], [0.16, '#c6f2dd'], [0.42, '#6cdfab'], [0.72, '#1fbf7d'], [1.0, '#0b9a61'], [1.3, '#06774a']],
+    sideY: [[0, '#97a2ad'], [0.21, '#c3cbd3'], [0.4, '#a3e4c6'], [0.62, '#48cd92'], [0.85, '#15a46a'], [1, '#0a7e50']],
+    sideX: [[0, '#84909c'], [0.21, '#afb9c3'], [0.4, '#8ad2b1'], [0.62, '#34b57e'], [0.85, '#0f905b'], [1, '#076b44']],
+    chassisTop: '#dfe4e9', chassisY: '#c9d0d7', chassisX: '#b5bfc8', chassisEdge: '#fbfcfd',
+    probeLo: '#56616c', probeHi: '#ffffff', glow: '#1fbf7d', glowOp: 0.3, well: '#cdd4db',
   },
 };
 
@@ -125,4 +133,4 @@ export const OBJECTS = {
     shape: () => ({ v: ICO_V.map((p) => [p[0] * 0.23, p[1] * 0.23, p[2] * (p[2] > 0 ? 0.37 : 0.29) + 0.29]), f: ICO_F }) },
 };
 
-export const COMMANDS = ['egg', 'cube', 'cup', 'ball', 'poke'];
+export const COMMANDS = ['tap', 'press', 'heartbeat', 'wave', 'buzz', 'braille'];

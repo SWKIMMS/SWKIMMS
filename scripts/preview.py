@@ -60,7 +60,7 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     readme = (ROOT / "README.md").read_text()
     readme = re.sub(r'<picture><source media="\(prefers-color-scheme: dark\)" srcset="' + re.escape(LAB)
-                    + r'/hero\.svg\?theme=dark">.*?</picture>', '<img class="hero" width="100%" alt="hero">', readme, flags=re.S)
+                    + r'/(\w+)\.svg\?theme=dark">.*?</picture>', lambda m: f'<img class="live" data-live="{m.group(1)}" width="100%" alt="{m.group(1)}">', readme, flags=re.S)
     readme = re.sub(
         r'<picture>.*?srcset="assets/([\w-]+)-dark\.svg".*?<img src="[^"]+" width="([^"]+)" alt="([^"]*)"></picture>',
         lambda m: f'<img class="pic" data-name="{m.group(1)}" width="{m.group(2)}" alt="{m.group(3)}">',
@@ -103,7 +103,7 @@ body.mobile .side{{display:none}} body.mobile .box{{border:0;padding:16px}}
 let theme='dark';
 function render(){{
   document.querySelectorAll('img.pic').forEach(img=>{{img.src=`../assets/${{img.dataset.name}}-${{theme}}.svg`;}});
-  document.querySelectorAll('img.hero').forEach(img=>{{img.src=`{LOCAL}/hero.svg?theme=${{theme}}&t=${{Date.now()}}`;}});
+  document.querySelectorAll('img.live').forEach(img=>{{img.src=`{LOCAL}/${{img.dataset.live}}.svg?theme=${{theme}}&t=${{Date.now()}}`;}});
 }}
 function toast(msg){{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
   clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3500);}}

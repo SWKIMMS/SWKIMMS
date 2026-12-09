@@ -4,8 +4,8 @@ from common import ROOT
 from plates import ACHIEVEMENTS_URL, WORK
 
 LAB = "https://swkimms-lab.erica-ecl.workers.dev"
-KEYS = [("egg", "Pick the egg"), ("cube", "Pick the cube"), ("cup", "Pick the cup"),
-        ("ball", "Pick the ball"), ("poke", "Poke the floor")]
+KEYS = [("tap", "Send a tap"), ("press", "Send a press"), ("heartbeat", "Send a heartbeat"),
+        ("wave", "Send a wave"), ("buzz", "Send a buzz"), ("braille", "Send braille: the array spells HELLO")]
 
 
 def pic(name: str, alt: str, width: str = "100%") -> str:
@@ -14,21 +14,20 @@ def pic(name: str, alt: str, width: str = "100%") -> str:
             f'<img src="assets/{name}-dark.svg" width="{width}" alt="{alt}"></picture>')
 
 
+def live(name: str, alt: str) -> str:
+    """A picture rendered per view by the Worker (worker/)."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{LAB}/{name}.svg?theme=dark">'
+            f'<source media="(prefers-color-scheme: light)" srcset="{LAB}/{name}.svg?theme=light">'
+            f'<img src="{LAB}/{name}.svg?theme=dark" width="100%" alt="{alt}"></picture>')
+
+
 def hero() -> str:
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{LAB}/hero.svg?theme=dark">'
-            f'<source media="(prefers-color-scheme: light)" srcset="{LAB}/hero.svg?theme=light">'
-            f'<img src="{LAB}/hero.svg?theme=dark" width="100%" '
-            f'alt="Robots that feel. Robotics and haptics: a robot arm picks an object, fingertip sensors feel it."></picture>')
+    return live("hero", "Touch is an interface. Haptics and robotics: a touch pattern ripples across a live tactile pin array.")
 
 
 SPEC = """<details>
-<summary><b>SPEC SHEET</b> &nbsp;·&nbsp; about, stack, current track, operating notes</summary>
+<summary><b>SPEC SHEET</b> &nbsp;·&nbsp; focus, current track, operating notes</summary>
 <br>
-
-I am an undergraduate student focusing on Human-Robot Interaction and Haptics.
-I am interested in how people perceive, trust, and physically experience
-intelligent systems through feedback, touch, and interaction. Web and app
-development is my prototyping layer for making research ideas tangible.
 
 ```txt
 role       undergraduate student
@@ -57,7 +56,7 @@ stack      Python · TypeScript · JavaScript · React · Next.js · Node.js
 
 
 def build() -> str:
-    keys = "\n".join(f'<a href="{LAB}/press/{k}">{pic(f"key-{k}", alt, "19%")}</a>' for k, alt in KEYS)
+    keys = "\n".join(f'<a href="{LAB}/press/{k}">{pic(f"key-{k}", alt, "15%")}</a>' for k, alt in KEYS)
     rows = []
     for k, item in enumerate(WORK):
         img = pic(f"work-{k + 1:02d}", f"{k + 1:02d} {item['name']}: {item['note']}")
@@ -70,6 +69,18 @@ def build() -> str:
 
 <p align="center">
 {keys}
+</p>
+
+<p align="center">
+{live("log", "Today on the array: touches per half hour and the patterns visitors sent.")}
+</p>
+
+<p align="center">
+{pic("about", "About: undergraduate student in human-robot interaction and haptics. Perception, trust and touch, prototyped on the web. Stack: Python, TypeScript, JavaScript, React, Next.js, Node.js, Figma, Supabase, Prisma, Netlify.")}
+</p>
+
+<p align="center">
+{live("commits", "GitHub contributions of the last year as a tactile pin surface.")}
 </p>
 
 <p align="center">

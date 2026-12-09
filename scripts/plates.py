@@ -2,7 +2,7 @@
 and the end-of-file footer. Content lives in WORK / ACHIEVEMENTS below."""
 import math
 
-from common import ISO_X, ISO_Y, THEMES, frame, mix, sep, svg, write
+from common import ISO_X, ISO_Y, THEMES, frame, mix, sep, svg, write, text_w, esc
 
 WORK = [
     dict(name="HRI-HAPTICS-PAPER-NOTES", kind="RESEARCH", where="GITHUB",
@@ -129,6 +129,55 @@ def achievements(theme: str) -> str:
     return svg(h, body, "Achievements: Quickdraw, YOLO, Pull Shark", css)
 
 
+STACK = [["PYTHON", "TYPESCRIPT", "JAVASCRIPT"], ["REACT", "NEXT.JS", "NODE.JS", "FIGMA"], ["SUPABASE", "PRISMA", "NETLIFY"]]
+INTRO = ["Undergraduate student in human–robot interaction & haptics.",
+         "Perception, trust and touch, prototyped on the web."]
+# when each key is struck in the 6 s typing loop (row-major key index -> seconds)
+TYPING = [0.75, 2.0, 3.6, 0.2, 4.8, 1.6, 2.7, 1.1, 4.3, 3.1]
+
+
+def about(theme: str) -> str:
+    t = THEMES[theme]
+    h = 300
+    intro = (f'<text x="52" y="132" class="d" font-size="52" fill="{t["ink"]}">I BUILD THINGS</text>'
+             f'<text x="52" y="186" class="d" font-size="52" fill="{t["ink"]}">PEOPLE CAN FEEL<tspan fill="{t["accent_ink"]}">.</tspan></text>'
+             f'<text x="56" y="224" class="m" font-size="15" fill="{t["muted"]}">{esc(INTRO[0])}</text>'
+             f'<text x="56" y="248" class="m" font-size="15" fill="{t["soft"]}">{esc(INTRO[1])}</text>')
+    # keycaps: top face + front lip, rows staggered like a keyboard
+    kh, lip, gap, row_h, fs, y0 = 34, 11, 10, 52, 19, 92
+    widest = max(r * 22 + sum(text_w(n, fs) + 40 for n in row) + gap * (len(row) - 1) for r, row in enumerate(STACK))
+    x0 = 1156 - 16 - widest
+    keys, k = [], 0
+    right = x0
+    for r, row in enumerate(STACK):
+        x = x0 + r * 22
+        y = y0 + r * row_h
+        for name in row:
+            wk = text_w(name, fs) + 40
+            d = TYPING[k % len(TYPING)] - 6
+            keys.append(
+                f'<rect x="{x:.1f}" y="{y}" width="{wk:.1f}" height="{kh + lip}" rx="5" fill="{t["key_front"]}"/>'
+                f'<g class="k" style="animation-delay:{d:.2f}s">'
+                f'<rect class="kt" x="{x:.1f}" y="{y}" width="{wk:.1f}" height="{kh}" rx="5" fill="{t["key_top"]}" stroke="{t["key_edge"]}" stroke-width=".8" style="animation-delay:{d:.2f}s"/>'
+                f'<text class="d kl" x="{x + wk / 2:.1f}" y="{y + 24}" font-size="{fs}" fill="{t["ink"]}" text-anchor="middle" letter-spacing=".6" style="animation-delay:{d:.2f}s">{name}</text></g>')
+            x += wk + gap
+            right = max(right, x - gap)
+            k += 1
+    cx0, cx1, cy0, cy1 = x0 - 16, right + 16, y0 - 14, y0 + 2 * row_h + kh + lip + 14
+    case = (f'<rect x="{cx0}" y="{cy0}" width="{cx1 - cx0:.1f}" height="{cy1 - cy0 + 10}" rx="10" fill="{t["case_front"]}"/>'
+            f'<rect x="{cx0}" y="{cy0}" width="{cx1 - cx0:.1f}" height="{cy1 - cy0}" rx="10" fill="{t["case_top"]}" stroke="{t["case_edge"]}" stroke-width=".8"/>'
+            f'<path d="M{cx0 + 20} {cy1 + 5}H{cx0 + 70}" stroke="{t["accent_ink"]}" stroke-width="2" stroke-linecap="round" opacity=".85"/>')
+    body = (f"{frame(t, h, 'ABOUT', 'STACK')}"
+            f'<g class="intro">{intro}</g><g class="stack">{case}{"".join(keys)}</g>')
+    css = (f".k{{animation:kp 6s infinite}}.kt{{animation:kf 6s infinite}}.kl{{animation:kc 6s infinite}}"
+           f"@keyframes kp{{0%,5%,100%{{transform:translateY(0)}}1.2%,3%{{transform:translateY(7px)}}}}"
+           f"@keyframes kf{{0%,5%,100%{{fill:{t['key_top']}}}1.2%,3%{{fill:{t['accent']}}}}}"
+           f"@keyframes kc{{0%,5%,100%{{fill:{t['ink']}}}1.2%,3%{{fill:#0b0e12}}}}"
+           "@media (max-width:640px){.meta,.stack{display:none}.intro{transform:translate(-41px,-91px) scale(1.45)}}")
+    return svg(h, body, "About: undergraduate student in human-robot interaction and haptics. Stack: "
+               + ", ".join(n for row in STACK for n in row) + ".", css)
+
+
 def footer(theme: str) -> str:
     t = THEMES[theme]
     h = 110
@@ -147,6 +196,7 @@ def main(out_dir: str = "") -> None:
             write(f"{out_dir}work-{k + 1:02d}-{theme}.svg", work_row(theme, k))
         write(f"{out_dir}achievements-{theme}.svg", achievements(theme))
         write(f"{out_dir}footer-{theme}.svg", footer(theme))
+        write(f"{out_dir}about-{theme}.svg", about(theme))
 
 
 if __name__ == "__main__":

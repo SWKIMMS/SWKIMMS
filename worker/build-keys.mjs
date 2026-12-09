@@ -1,68 +1,51 @@
-// Static keycap images for the README (one per command). Each key carries its low-poly object
-// (POKE carries a probe) and idles by pressing itself. Writes ../assets/key-<cmd>-<theme>.svg with a
-// /*FONTS*/ placeholder that scripts/build_all.py fills with a per-file font subset.
+// Static key images for the README, one per touch pattern. Each key is a small 7x7 pin array that
+// loops its own pattern, so visitors can see what they are about to send. Writes
+// ../assets/key-<pattern>-<theme>.svg with a /*FONTS*/ placeholder that scripts/build_all.py fills.
 import { writeFileSync } from 'node:fs';
-import { THEMES, OBJECTS, COMMANDS, polyhedron, makeProjector, lambert, mix, poly, f1, ISO_X, ISO_Y } from './src/geo.js';
+import { THEMES, COMMANDS } from './src/geo.js';
+import { pinArray, INFO } from './src/field.js';
 
-const KW = 240, KH = 250, S = 92;
-const P = makeProjector(120, 118, S);
-const HALF = 0.46, CAP = 0.34, TRAVEL = 0.07;
+const KW = 240, KH = 236;
+const N = 7, S = 14.5, M = 0.55, ZC = 0.7;
+const C = 0.8660254, SN = 0.5;
+const OX = KW / 2, OY = 40;
 
-function keySvg(theme, cmd, idx) {
-  const t = THEMES[theme];
-  const shade = (v, k = 1) => mix(t.shadeLo, t.shadeHi, v * k);
-  const period = 3.2 + idx * 0.35;
-  const press = `keyTimes="0;.62;.68;.8;1" dur="${period}s" begin="-${(idx * 0.6).toFixed(1)}s" repeatCount="indefinite"`;
-  // housing
-  const hw = HALF + 0.12;
-  const housing = [
-    [[-hw, hw, 0], [hw, hw, 0], [hw, hw, 0.1], [-hw, hw, 0.1]],
-    [[hw, -hw, 0], [hw, hw, 0], [hw, hw, 0.1], [hw, -hw, 0.1]],
-    [[-hw, -hw, 0.1], [hw, -hw, 0.1], [hw, hw, 0.1], [-hw, hw, 0.1]],
-  ];
-  const hn = [[0, 1, 0], [1, 0, 0], [0, 0, 1]];
-  let out = housing.map((f, k) => `<path d="${poly(f.map((p) => P(...p)))}" fill="${shade(lambert(hn[k]), 0.45)}"/>`).join('');
-  // keycap body: rect/use columns so only a height animates
-  const [fx, fy] = P(HALF, HALF, 0.1);
-  const hUp = CAP * S, hDown = (CAP - TRAVEL) * S;
-  const hv = `values="${f1(hUp)};${f1(hUp)};${f1(hDown)};${f1(hUp)};${f1(hUp)}"`;
-  const tv = `values="0 -${f1(hUp)};0 -${f1(hUp)};0 -${f1(hDown)};0 -${f1(hUp)};0 -${f1(hUp)}"`;
-  const sk = (deg) => `translate(${f1(fx)} ${f1(fy)}) skewY(${deg}) scale(1 -1)`;
-  out += `<defs><rect id="k" width="${f1(HALF * 2 * S * ISO_X)}" height="${f1(hUp)}"><animate attributeName="height" ${hv} ${press}/></rect></defs>`
-    + `<use href="#k" x="${f1(-HALF * 2 * S * ISO_X)}" transform="${sk(30)}" fill="${shade(lambert([0, 1, 0]))}"/>`
-    + `<use href="#k" transform="${sk(-30)}" fill="${shade(lambert([1, 0, 0]))}"/>`;
-  // top (cap face + dish + object) rides the press
-  const top = [[-HALF, -HALF], [HALF, -HALF], [HALF, HALF], [-HALF, HALF]].map(([x, y]) => P(x, y, 0.1));
-  const dish = [[-0.34, -0.34], [0.34, -0.34], [0.34, 0.34], [-0.34, 0.34]].map(([x, y]) => P(x, y, 0.1));
-  let icon = '';
-  if (cmd === 'poke') {
-    // inverted square pyramid probe bobbing over the key
-    const tip = [0, 0, 0.1 + 0.08], hgt = 0.5, r = 0.2;
-    const v = [[-r, -r, tip[2] + hgt], [r, -r, tip[2] + hgt], [r, r, tip[2] + hgt], [-r, r, tip[2] + hgt], tip];
-    const faces = polyhedron(v, [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]);
-    icon = `<g><animateTransform attributeName="transform" type="translate" values="0 -10;0 -10;0 0;0 -10;0 -10" ${press}/>`
-      + faces.map((fc) => `<path d="${poly(fc.pts.map((p) => P(...p)))}" fill="${mix(t.mintLo, t.mintHi, lambert(fc.n))}" stroke="${mix(t.mintLo, t.mintHi, 0.9)}" stroke-width=".6" stroke-linejoin="round"/>`).join('')
-      + '</g>';
-  } else {
-    const sh = OBJECTS[cmd].shape();
-    const k = 0.48 / Math.max(OBJECTS[cmd].width, OBJECTS[cmd].height);
-    const faces = polyhedron(sh.v.map((p) => [p[0] * k, p[1] * k, p[2] * k + 0.1]), sh.f);
-    icon = faces.map((fc) => `<path d="${poly(fc.pts.map((p) => P(...p)))}" fill="${mix(t.mintLo, t.mintHi, lambert(fc.n))}" stroke="${mix(t.mintLo, t.mintHi, 0.9)}" stroke-width=".6" stroke-linejoin="round"/>`).join('');
-  }
-  out += `<g transform="translate(0 -${f1(hUp)})"><animateTransform attributeName="transform" type="translate" ${tv} ${press}/>`
-    + `<path d="${poly(top)}" fill="${shade(lambert([0, 0, 1]))}"/>`
-    + `<path d="${poly(dish)}" fill="${shade(lambert([0, 0, 1]) * 0.9)}" stroke="${shade(0.35)}" stroke-width=".8"/>`
-    + `${icon}</g>`;
-  const label = cmd === 'poke' ? 'POKE' : OBJECTS[cmd].label;
-  out += `<text x="${KW / 2}" y="${KH - 18}" class="d" font-size="34" fill="${t.ink}" text-anchor="middle" letter-spacing=".5">${label}</text>`;
-  const alt = cmd === 'poke' ? 'Poke the floor' : `Pick the ${label.toLowerCase()}`;
+const PHASE = { tap: 0.2, press: 1.1, heartbeat: 2.3, wave: 0.5, buzz: 2.9 };
+
+function keySvg(themeName, pattern) {
+  const th = THEMES[themeName];
+  const src = pattern === 'wave' ? [0, 3] : [3, 3];
+  const arr = pinArray({ n: N, S, ox: OX, oy: OY, pattern, src, theme: th, id: 'k' });
+  const P = arr.P;
+  const pt = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  const poly = (ps) => 'M' + ps.map(pt).join('L') + 'Z';
+  const a = -M, b = N + M;
+  const chassis = `<path d="${poly([P(a, b, 0), P(b, b, 0), P(b, b, -ZC), P(a, b, -ZC)])}" fill="${th.chassisY}"/>`
+    + `<path d="${poly([P(b, a, 0), P(b, b, 0), P(b, b, -ZC), P(b, a, -ZC)])}" fill="${th.chassisX}"/>`
+    + `<path d="${poly([P(a, a, 0), P(b, a, 0), P(b, b, 0), P(a, b, 0)])}" fill="${th.chassisTop}"/>`
+    + `<path d="${poly([P(-0.1, -0.1, 0), P(N + 0.1, -0.1, 0), P(N + 0.1, N + 0.1, 0), P(-0.1, N + 0.1, 0)])}" fill="${th.well}"/>`
+    + `<path d="M${pt(P(a, b, 0))}L${pt(P(b, b, 0))}L${pt(P(b, a, 0))}" fill="none" stroke="${th.chassisEdge}"/>`
+    + `<path d="M${pt(P(b, 1, -0.3))}L${pt(P(b, N - 1, -0.3))}" stroke="${th.accentInk}" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>`;
+  const [gx, gy] = P(N / 2, N / 2, -ZC);
+  const under = `<ellipse cx="${gx.toFixed(0)}" cy="${(gy + 4).toFixed(0)}" rx="${(N * S * 1.0).toFixed(0)}" ry="${(N * S * 0.4).toFixed(0)}" fill="${th.glow}" opacity="${themeName === 'light' ? 0.12 : 0.08}" filter="url(#soft)"/>`;
+  const label = INFO[pattern].label;
+  const alt = `Send a ${label.toLowerCase()} to the tactile array`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${KW} ${KH}" width="${KW}" height="${KH}" role="img" aria-label="${alt}">`
-    + `<title>${alt}</title><style>/*FONTS*/.d{font-family:Disp,'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600}</style>${out}</svg>`;
+    + `<title>${alt}</title><style>/*FONTS*/.d{font-family:Disp,'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600}`
+    + `.m{font-family:Mono,ui-monospace,Menlo,monospace}</style>`
+    + `<defs>${arr.defs}<filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="12"/></filter></defs>`
+    + under + chassis + arr.pins.map((p) => p.svg).join('')
+    + `<text x="${KW / 2}" y="${KH - 22}" class="d" font-size="32" fill="${th.ink}" text-anchor="middle" letter-spacing=".5">${label}</text>`
+    + `<text x="${KW / 2}" y="${KH - 4}" class="m" font-size="10.5" letter-spacing="1.6" fill="${th.soft}" text-anchor="middle">SEND ↗</text>`
+    + '</svg>';
 }
 
-COMMANDS.forEach((cmd, i) => {
+// start each key at a different point of its loop so the row never moves in lockstep
+const phased = (svg, pattern) => svg.replaceAll('repeatCount="indefinite"', `begin="-${PHASE[pattern]}s" repeatCount="indefinite"`);
+
+for (const pattern of COMMANDS) {
   for (const theme of Object.keys(THEMES)) {
-    writeFileSync(new URL(`../assets/key-${cmd}-${theme}.svg`, import.meta.url), keySvg(theme, cmd, i));
+    writeFileSync(new URL(`../assets/key-${pattern}-${theme}.svg`, import.meta.url), phased(keySvg(theme, pattern), pattern));
   }
-});
+}
 console.log('keys written');

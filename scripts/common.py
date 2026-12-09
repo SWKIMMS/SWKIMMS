@@ -29,18 +29,20 @@ def mix(c1: str, c2: str, t: float) -> str:
 # dark: the swkimms.github.io palette. light: the same structure on a paper ground.
 THEMES = {
     "dark": dict(
-        bg="#0f1114", surface="#171b20", raised="#1f252c", line="#2a3038",
+        bg="#0b0e12", surface="#171b20", raised="#1f252c", line="#232a32",
         ink="#edf1f4", muted="#98a3ad", soft="#5f6b76",
         accent="#7df9b8", accent_ink="#7df9b8", accent_l="#3f9b74", accent_r="#276149",
         top_lo=mix("#2f3843", "#98a4b1", .45), top_hi=mix("#98a4b1", "#edf1f4", .35),
         side_l="#2f3843", side_r=mix("#2f3843", "#0f1114", .45), plate="#14181c",
+        key_top="#232b34", key_front="#11161c", key_edge="#36414d", case_top="#151b21", case_front="#0c1014", case_edge="#2b343e",
     ),
     "light": dict(
-        bg="#f2f4f6", surface="#e8ecef", raised="#dde2e7", line="#cdd4da",
+        bg="#f3f5f7", surface="#e8ecef", raised="#dde2e7", line="#d3d9df",
         ink="#111417", muted="#56616b", soft="#8f99a2",
         accent="#7df9b8", accent_ink="#0b8a57", accent_l="#4fcf92", accent_r="#2fa771",
         top_lo="#d3d9df", top_hi="#ffffff",
         side_l="#aab4bd", side_r="#8b96a0", plate="#e4e8ec",
+        key_top="#ffffff", key_front="#c3cbd3", key_edge="#ffffff", case_top="#dfe4e9", case_front="#c9d0d7", case_edge="#fbfcfd",
     ),
 }
 
@@ -97,6 +99,17 @@ def svg(h: float, body: str, label: str, css: str = "", w: float = W) -> str:
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(label)}">'
             f"<title>{esc(label)}</title><style>{style}</style>{body}</svg>")
+
+
+def text_w(s: str, size: float, file: str = "disp.woff") -> float:
+    """Advance width of s in px (no kerning), for laying out labels."""
+    key = ("metrics", file)
+    if key not in _cache:
+        from fontTools.ttLib import TTFont
+        f = TTFont(FONTS / file)
+        _cache[key] = (f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm)
+    cmap, hmtx, upm = _cache[key]
+    return sum(hmtx[cmap[ord(c)]][0] for c in s if ord(c) in cmap) / upm * size
 
 
 def esc(s: str) -> str:
