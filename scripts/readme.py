@@ -1,7 +1,7 @@
 """Write README.md. Edit the SPEC SHEET text here, work and achievements in plates.py,
 then run build_all.py. The hero comes live from the Worker (worker/), so it is never committed."""
 from common import ROOT
-from plates import ACHIEVEMENTS_URL, WORK
+from plates import ACHIEVEMENTS_URL, WORK, about_text
 
 LAB = "https://swkimms-lab.erica-ecl.workers.dev"
 KEYS = [("tap", "Send a tap"), ("press", "Send a press"), ("heartbeat", "Send a heartbeat"),
@@ -30,12 +30,14 @@ SPEC = """<details>
 <br>
 
 ```txt
-role       undergraduate student
-focus      robotics + haptics / HRI / interaction prototyping
+name       Minseok Kim
+role       Computer Science undergraduate
+focus      Physical AI + haptics / HRI / interaction prototyping
 interest   tactile sensing, teleoperation, feedback, trust, embodied interaction
 building   paper notes, haptic prototypes, and evaluation ideas
-stack      Python · TypeScript · JavaScript · React · Next.js · Node.js
-           Supabase · Prisma · Netlify · Figma
+stack      robotics + ML   PyTorch · Hugging Face · ROS 2 · Linux
+           languages       Python · TypeScript · JavaScript
+           web + design    React · Next.js · Node.js · Figma
 ```
 
 **Current track**
@@ -72,11 +74,11 @@ def build() -> str:
 </p>
 
 <p align="center">
-{live("log", "Today on the array: touches per half hour and the patterns visitors sent.")}
+{pic("about", about_text())}
 </p>
 
 <p align="center">
-{pic("about", "About: undergraduate student in human-robot interaction and haptics. Perception, trust and touch, prototyped on the web. Stack: Python, TypeScript, JavaScript, React, Next.js, Node.js, Figma, Supabase, Prisma, Netlify.")}
+{live("log", "Today on the array: touches per half hour and the patterns visitors sent.")}
 </p>
 
 <p align="center">

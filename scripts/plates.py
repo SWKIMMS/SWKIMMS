@@ -129,22 +129,45 @@ def achievements(theme: str) -> str:
     return svg(h, body, "Achievements: Quickdraw, YOLO, Pull Shark", css)
 
 
-STACK = [["PYTHON", "TYPESCRIPT", "JAVASCRIPT"], ["REACT", "NEXT.JS", "NODE.JS", "FIGMA"], ["SUPABASE", "PRISMA", "NETLIFY"]]
-INTRO = ["Undergraduate student in human–robot interaction & haptics.",
-         "Perception, trust and touch, prototyped on the web."]
+# robotics / ML first (legends lit in mint), then languages, then web
+STACK = [["PYTORCH", "HUGGING FACE", "ROS 2", "LINUX"], ["PYTHON", "TYPESCRIPT", "JAVASCRIPT"],
+         ["REACT", "NEXT.JS", "NODE.JS", "FIGMA"]]
+STACK_NAMES = {"PYTORCH": "PyTorch", "ROS 2": "ROS 2", "TYPESCRIPT": "TypeScript", "JAVASCRIPT": "JavaScript",
+               "NEXT.JS": "Next.js", "NODE.JS": "Node.js"}
+NAME = "MINSEOK KIM"
+FIELDS = ("COMPUTER SCIENCE", "PHYSICAL AI × HAPTICS × HRI")
+INTRO = ["I study Computer Science and work with robots.",
+         "Interested in Physical AI, haptics and human–robot interaction:",
+         "giving robots a sense of touch, and people a reason to trust them."]
+# phone layout: same words, shorter lines
+INTRO_MOBILE = [INTRO[0], "Giving robots a sense of touch,", "and people a reason to trust them."]
 # when each key is struck in the 6 s typing loop (row-major key index -> seconds)
-TYPING = [0.75, 2.0, 3.6, 0.2, 4.8, 1.6, 2.7, 1.1, 4.3, 3.1]
+TYPING = [0.75, 2.0, 3.6, 0.2, 4.8, 1.6, 2.7, 1.1, 4.3, 3.1, 5.4]
+
+
+def about_text() -> str:
+    """The intro as one paragraph, for alt text and the SVG label."""
+    stack = ", ".join(STACK_NAMES.get(n, n.title()) for row in STACK for n in row)
+    return (f"About: Hi, I'm Minseok Kim. {INTRO[0]} {INTRO[1]} {INTRO[2]} "
+            f"Stack: {stack}.")
 
 
 def about(theme: str) -> str:
     t = THEMES[theme]
-    h = 300
-    intro = (f'<text x="52" y="132" class="d" font-size="52" fill="{t["ink"]}">I BUILD THINGS</text>'
-             f'<text x="52" y="186" class="d" font-size="52" fill="{t["ink"]}">PEOPLE CAN FEEL<tspan fill="{t["accent_ink"]}">.</tspan></text>'
-             f'<text x="56" y="224" class="m" font-size="15" fill="{t["muted"]}">{esc(INTRO[0])}</text>'
-             f'<text x="56" y="248" class="m" font-size="15" fill="{t["soft"]}">{esc(INTRO[1])}</text>')
-    # keycaps: top face + front lip, rows staggered like a keyboard
-    kh, lip, gap, row_h, fs, y0 = 34, 11, 10, 52, 19, 92
+    h = 352
+    lead = (f'<text x="56" y="114" class="m" font-size="14" letter-spacing="2.4" fill="{t["accent_ink"]}">HELLO, I\'M</text>'
+            f'<text x="51" y="184" class="d" font-size="80" fill="{t["ink"]}">{NAME}<tspan fill="{t["accent_ink"]}">.</tspan></text>'
+            f'<text x="56" y="218" class="m" font-size="13.5" letter-spacing="1.4" fill="{t["muted"]}">{FIELDS[0]} '
+            f'<tspan fill="{t["soft"]}">/</tspan> <tspan fill="{t["accent_ink"]}">{FIELDS[1]}</tspan></text>')
+    desk = lead + "".join(
+        f'<text x="56" y="{258 + 24 * k}" class="m" font-size="15" fill="{t["ink"] if k == 0 else t["muted"]}">{esc(line)}</text>'
+        for k, line in enumerate(INTRO))
+    mob = (f'<text x="48" y="122" class="d" font-size="100" fill="{t["ink"]}">HI, I\'M {NAME}<tspan fill="{t["accent_ink"]}">.</tspan></text>'
+           f'<text x="54" y="176" class="m" font-size="32" letter-spacing="1" fill="{t["accent_ink"]}">{FIELDS[0]} · {FIELDS[1]}</text>'
+           + "".join(f'<text x="54" y="{234 + 40 * k}" class="m" font-size="32" fill="{t["ink"] if k == 0 else t["muted"]}">{esc(line)}</text>'
+                     for k, line in enumerate(INTRO_MOBILE)))
+    # keycaps: top face + front lip, rows staggered like a keyboard; the first row (robotics / ML) is lit
+    kh, lip, gap, row_h, fs, y0 = 34, 11, 10, 52, 19, 120
     widest = max(r * 22 + sum(text_w(n, fs) + 40 for n in row) + gap * (len(row) - 1) for r, row in enumerate(STACK))
     x0 = 1156 - 16 - widest
     keys, k = [], 0
@@ -152,14 +175,19 @@ def about(theme: str) -> str:
     for r, row in enumerate(STACK):
         x = x0 + r * 22
         y = y0 + r * row_h
+        lit = r == 0
         for name in row:
             wk = text_w(name, fs) + 40
             d = TYPING[k % len(TYPING)] - 6
             keys.append(
                 f'<rect x="{x:.1f}" y="{y}" width="{wk:.1f}" height="{kh + lip}" rx="5" fill="{t["key_front"]}"/>'
                 f'<g class="k" style="animation-delay:{d:.2f}s">'
-                f'<rect class="kt" x="{x:.1f}" y="{y}" width="{wk:.1f}" height="{kh}" rx="5" fill="{t["key_top"]}" stroke="{t["key_edge"]}" stroke-width=".8" style="animation-delay:{d:.2f}s"/>'
-                f'<text class="d kl" x="{x + wk / 2:.1f}" y="{y + 24}" font-size="{fs}" fill="{t["ink"]}" text-anchor="middle" letter-spacing=".6" style="animation-delay:{d:.2f}s">{name}</text></g>')
+                f'<rect class="kt" x="{x:.1f}" y="{y}" width="{wk:.1f}" height="{kh}" rx="5" fill="{t["key_top"]}" '
+                f'stroke="{t["accent_ink"] if lit else t["key_edge"]}" stroke-width="{1 if lit else .8}" '
+                f'stroke-opacity="{.55 if lit else 1}" style="animation-delay:{d:.2f}s"/>'
+                f'<text class="d {"kla" if lit else "kl"}" x="{x + wk / 2:.1f}" y="{y + 24}" font-size="{fs}" '
+                f'fill="{t["accent_ink"] if lit else t["ink"]}" text-anchor="middle" letter-spacing=".6" '
+                f'style="animation-delay:{d:.2f}s">{name}</text></g>')
             x += wk + gap
             right = max(right, x - gap)
             k += 1
@@ -168,14 +196,16 @@ def about(theme: str) -> str:
             f'<rect x="{cx0}" y="{cy0}" width="{cx1 - cx0:.1f}" height="{cy1 - cy0}" rx="10" fill="{t["case_top"]}" stroke="{t["case_edge"]}" stroke-width=".8"/>'
             f'<path d="M{cx0 + 20} {cy1 + 5}H{cx0 + 70}" stroke="{t["accent_ink"]}" stroke-width="2" stroke-linecap="round" opacity=".85"/>')
     body = (f"{frame(t, h, 'ABOUT', 'STACK')}"
-            f'<g class="intro">{intro}</g><g class="stack">{case}{"".join(keys)}</g>')
-    css = (f".k{{animation:kp 6s infinite}}.kt{{animation:kf 6s infinite}}.kl{{animation:kc 6s infinite}}"
+            f'<g class="desk">{desk}</g><g class="mob">{mob}</g><g class="stack">{case}{"".join(keys)}</g>')
+    css = (f".mob{{display:none}}"
+           f".k{{animation:kp 6s infinite}}.kt{{animation:kf 6s infinite}}"
+           f".kl{{animation:kc 6s infinite}}.kla{{animation:ka 6s infinite}}"
            f"@keyframes kp{{0%,5%,100%{{transform:translateY(0)}}1.2%,3%{{transform:translateY(7px)}}}}"
            f"@keyframes kf{{0%,5%,100%{{fill:{t['key_top']}}}1.2%,3%{{fill:{t['accent']}}}}}"
            f"@keyframes kc{{0%,5%,100%{{fill:{t['ink']}}}1.2%,3%{{fill:#0b0e12}}}}"
-           "@media (max-width:640px){.meta,.stack{display:none}.intro{transform:translate(-41px,-91px) scale(1.45)}}")
-    return svg(h, body, "About: undergraduate student in human-robot interaction and haptics. Stack: "
-               + ", ".join(n for row in STACK for n in row) + ".", css)
+           f"@keyframes ka{{0%,5%,100%{{fill:{t['accent_ink']}}}1.2%,3%{{fill:#0b0e12}}}}"
+           "@media (max-width:640px){.meta,.stack,.desk{display:none}.mob{display:inline}}")
+    return svg(h, body, about_text(), css)
 
 
 def footer(theme: str) -> str:

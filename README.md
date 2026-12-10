@@ -14,11 +14,11 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=light"><img src="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=dark" width="100%" alt="Today on the array: touches per half hour and the patterns visitors sent."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/about-light.svg"><img src="assets/about-dark.svg" width="100%" alt="About: Hi, I'm Minseok Kim. I study Computer Science and work with robots. Interested in Physical AI, haptics and human–robot interaction: giving robots a sense of touch, and people a reason to trust them. Stack: PyTorch, Hugging Face, ROS 2, Linux, Python, TypeScript, JavaScript, React, Next.js, Node.js, Figma."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/about-light.svg"><img src="assets/about-dark.svg" width="100%" alt="About: undergraduate student in human-robot interaction and haptics. Perception, trust and touch, prototyped on the web. Stack: Python, TypeScript, JavaScript, React, Next.js, Node.js, Figma, Supabase, Prisma, Netlify."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=light"><img src="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=dark" width="100%" alt="Today on the array: touches per half hour and the patterns visitors sent."></picture>
 </p>
 
 <p align="center">
@@ -43,12 +43,14 @@
 <br>
 
 ```txt
-role       undergraduate student
-focus      robotics + haptics / HRI / interaction prototyping
+name       Minseok Kim
+role       Computer Science undergraduate
+focus      Physical AI + haptics / HRI / interaction prototyping
 interest   tactile sensing, teleoperation, feedback, trust, embodied interaction
 building   paper notes, haptic prototypes, and evaluation ideas
-stack      Python · TypeScript · JavaScript · React · Next.js · Node.js
-           Supabase · Prisma · Netlify · Figma
+stack      robotics + ML   PyTorch · Hugging Face · ROS 2 · Linux
+           languages       Python · TypeScript · JavaScript
+           web + design    React · Next.js · Node.js · Figma
 ```
 
 **Current track**
