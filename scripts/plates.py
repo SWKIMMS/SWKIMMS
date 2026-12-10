@@ -208,6 +208,56 @@ def about(theme: str) -> str:
     return svg(h, body, about_text(), css)
 
 
+PORTFOLIO_URL = "https://swkimms.github.io"
+
+
+def portfolio(theme: str) -> str:
+    """Link plate to the portfolio site: a small cube galaxy turning beside the title."""
+    import random
+    t = THEMES[theme]
+    h = 230
+    rnd = random.Random(20261210)
+    sky = "#6cb6ff" if theme == "dark" else "#2f7fd8"
+    amber = "#ffb86b" if theme == "dark" else "#d9822b"
+    core = "#b9ffdc" if theme == "dark" else "#1f9d63"
+    cx, cy = 968, 140
+    rings = {0: [], 1: [], 2: []}
+    for k in range(360):
+        if k < 60:
+            r = abs(rnd.gauss(0, 9))
+            a = rnd.random() * 6.283
+            col, sz = core, 3 + rnd.random() * 2.4
+        else:
+            arm = k % 2
+            r = 12 + (rnd.random() ** 0.9) * 158
+            a = arm * math.pi + r * 0.04 + rnd.gauss(0, 0.2 + r * 0.0012)
+            u = min(1, r / 150)
+            col = t["accent_ink"] if u < 0.35 else (sky if rnd.random() < 0.5 + u * 0.5 else t["accent_ink"])
+            if rnd.random() < 0.06:
+                col = amber
+            sz = 3.2 + rnd.random() * 3.6
+        x, y = r * math.cos(a), r * math.sin(a)
+        ring = 0 if r < 40 else 1 if r < 95 else 2
+        rings[ring].append(f'<rect x="{x - sz / 2:.1f}" y="{y - sz / 2:.1f}" width="{sz:.1f}" height="{sz:.1f}" fill="{col}" '
+                           f'transform="rotate({rnd.random() * 90:.0f} {x:.1f} {y:.1f})"/>')
+    spins = {0: 28, 1: 52, 2: 90}  # inner stars turn faster
+    galaxy = "".join(
+        f'<g>{"".join(rings[k])}<animateTransform attributeName="transform" type="rotate" from="0" to="360" '
+        f'dur="{spins[k]}s" repeatCount="indefinite"/></g>' for k in rings)
+    glow = (f'<ellipse cx="0" cy="0" rx="62" ry="62" fill="{t["accent"]}" opacity="{0.22 if theme == "dark" else 0.16}" filter="url(#pf-blur)">'
+            f'<animate attributeName="opacity" values="{0.22 if theme == "dark" else 0.16};{0.34 if theme == "dark" else 0.24};{0.22 if theme == "dark" else 0.16}" dur="4s" repeatCount="indefinite"/></ellipse>')
+    grid = "".join(f'<path d="M{x} 70V{h - 26}" stroke="{t["line"]}" stroke-width="1" opacity=".55"/>' for x in range(800, 1150, 34))
+    grid += "".join(f'<path d="M790 {y}H1156" stroke="{t["line"]}" stroke-width="1" opacity=".55"/>' for y in range(84, h - 20, 26))
+    body = (f"{frame(t, h, 'PORTFOLIO', f'SWKIMMS.GITHUB.IO {sep(t)} ↗')}"
+            f'<defs><filter id="pf-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>'
+            f'<clipPath id="pf-clip"><rect x="790" y="65" width="366" height="{h - 86}"/></clipPath></defs>'
+            f'<g class="gal"><g clip-path="url(#pf-clip)">{grid}<g transform="translate({cx} {cy}) scale(1 .5)">{glow}{galaxy}</g></g></g>'
+            f'<g class="lead"><text x="52" y="134" class="d" font-size="58" fill="{t["ink"]}">ENTER THE UNIVERSE<tspan fill="{t["accent_ink"]}"> ↗</tspan></text>'
+            f'<text x="56" y="172" class="m" font-size="15" fill="{t["muted"]}">My portfolio: projects, a logbook and a universe of cubes you can touch.</text></g>')
+    css = "@media (max-width:640px){.meta,.gal{display:none}.lead{transform:translate(-30px,-60px) scale(1.55)}}"
+    return svg(h, body, "Portfolio: swkimms.github.io. Projects, a logbook and a universe of cubes you can touch.", css)
+
+
 def footer(theme: str) -> str:
     t = THEMES[theme]
     h = 110
@@ -227,6 +277,7 @@ def main(out_dir: str = "") -> None:
         write(f"{out_dir}achievements-{theme}.svg", achievements(theme))
         write(f"{out_dir}footer-{theme}.svg", footer(theme))
         write(f"{out_dir}about-{theme}.svg", about(theme))
+        write(f"{out_dir}portfolio-{theme}.svg", portfolio(theme))
 
 
 if __name__ == "__main__":

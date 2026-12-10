@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+<a href="https://swkimms.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio-light.svg"><img src="assets/portfolio-dark.svg" width="100%" alt="Portfolio: swkimms.github.io. Projects, a logbook and a universe of cubes you can touch."></picture></a>
+</p>
+
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=light"><img src="https://swkimms-lab.erica-ecl.workers.dev/log.svg?theme=dark" width="100%" alt="Today on the array: touches per half hour and the patterns visitors sent."></picture>
 </p>
 
@@ -44,6 +48,7 @@
 
 ```txt
 name       Minseok Kim
+web        swkimms.github.io
 role       Computer Science undergraduate
 focus      Physical AI + haptics / HRI / interaction prototyping
 interest   tactile sensing, teleoperation, feedback, trust, embodied interaction

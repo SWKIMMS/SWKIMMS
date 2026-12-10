@@ -1,7 +1,7 @@
 """Write README.md. Edit the SPEC SHEET text here, work and achievements in plates.py,
 then run build_all.py. The hero comes live from the Worker (worker/), so it is never committed."""
 from common import ROOT
-from plates import ACHIEVEMENTS_URL, WORK, about_text
+from plates import ACHIEVEMENTS_URL, PORTFOLIO_URL, WORK, about_text
 
 LAB = "https://swkimms-lab.erica-ecl.workers.dev"
 KEYS = [("tap", "Send a tap"), ("press", "Send a press"), ("heartbeat", "Send a heartbeat"),
@@ -31,6 +31,7 @@ SPEC = """<details>
 
 ```txt
 name       Minseok Kim
+web        swkimms.github.io
 role       Computer Science undergraduate
 focus      Physical AI + haptics / HRI / interaction prototyping
 interest   tactile sensing, teleoperation, feedback, trust, embodied interaction
@@ -75,6 +76,10 @@ def build() -> str:
 
 <p align="center">
 {pic("about", about_text())}
+</p>
+
+<p align="center">
+<a href="{PORTFOLIO_URL}">{pic("portfolio", "Portfolio: swkimms.github.io. Projects, a logbook and a universe of cubes you can touch.")}</a>
 </p>
 
 <p align="center">
